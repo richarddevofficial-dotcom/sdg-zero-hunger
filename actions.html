@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Action - SDG Platform</title>
+
+    <!-- ✅ Dark mode config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Animations -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 dark:text-white transition-colors duration-300 fade-in">
+
+    <!-- Navbar -->
+    <nav
+        class="flex justify-between items-center px-6 py-4 bg-yellow-400 dark:bg-yellow-500 shadow-md sticky top-0 z-50">
+        <h1 class="text-xl font-bold">🌍 SDG Platform</h1>
+
+        <ul class="flex gap-6 font-medium items-center">
+            <li><a class="hover:underline" href="index.html">Home</a></li>
+            <li><a class="hover:underline" href="sdg.html">SDG</a></li>
+            <li><a class="underline font-bold" href="actions.html">Actions</a></li>
+            <li><a class="hover:underline" href="about.html">About</a></li>
+
+            <!-- Dark Toggle -->
+            <button id="darkToggle"
+                class="ml-4 px-3 py-1 rounded bg-gray-800 text-white dark:bg-white dark:text-black text-sm hover:opacity-80 transition">
+                🌙 Dark
+            </button>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <section class="text-center py-20 bg-yellow-100 dark:bg-gray-800 reveal">
+        <h2 class="text-4xl font-bold text-yellow-500">Take Action Against Hunger</h2>
+        <p class="mt-4 text-gray-700 dark:text-gray-200 font-medium">
+            Choose an action and make an impact today.
+        </p>
+    </section>
+
+    <!-- Actions -->
+    <section class="py-20 px-6 bg-gray-100 dark:bg-gray-900 reveal">
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md text-center hover:shadow-xl transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Donate Food</h3>
+                <button onclick="takeAction('Donate Food')"
+                    class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                    Take Action
+                </button>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md text-center hover:shadow-xl transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Reduce Waste</h3>
+                <button onclick="takeAction('Reduce Waste')"
+                    class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                    Take Action
+                </button>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md text-center hover:shadow-xl transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Support Farmers</h3>
+                <button onclick="takeAction('Support Farmers')"
+                    class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                    Take Action
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Result Message -->
+    <div id="message" class="text-center text-lg font-semibold mt-6"></div>
+
+    <!-- Counter -->
+    <div class="text-center mt-6 mb-10">
+        <p class="text-xl">Total Actions Taken:</p>
+        <p id="counter" class="text-3xl font-bold text-yellow-500">0</p>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

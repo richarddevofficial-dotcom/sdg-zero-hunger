@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG Details</title>
+
+    <!-- ✅ Dark mode config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Animations -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 dark:text-white transition-colors duration-300 fade-in">
+
+    <!-- Navbar -->
+    <nav
+        class="flex justify-between items-center px-6 py-4 bg-yellow-400 dark:bg-yellow-500 shadow-md sticky top-0 z-50">
+        <h1 class="text-xl font-bold tracking-wide">🌍 SDG Platform</h1>
+
+        <ul class="flex gap-6 font-medium items-center">
+            <li><a class="hover:underline" href="index.html">Home</a></li>
+            <li><a class="underline font-bold" href="sdg.html">SDG</a></li>
+            <li><a class="hover:underline" href="actions.html">Actions</a></li>
+            <li><a class="hover:underline" href="about.html">About</a></li>
+
+            <!-- Dark Toggle -->
+            <button id="darkToggle"
+                class="ml-4 px-3 py-1 rounded bg-gray-800 text-white dark:bg-white dark:text-black text-sm hover:opacity-80 transition">
+                🌙 Dark
+            </button>
+        </ul>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div id="loader"
+        class="fixed inset-0 flex items-center justify-center bg-white/70 dark:bg-black/50 backdrop-blur-sm z-50">
+        <div class="w-12 h-12 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="text-center py-20 bg-yellow-100 dark:bg-gray-800 reveal">
+        <h2 id="title" class="text-4xl md:text-5xl font-extrabold mb-4"></h2>
+        <p id="description" class="text-lg max-w-2xl mx-auto text-gray-700 dark:text-gray-200"></p>
+    </section>
+
+    <!-- Selector -->
+    <div class="text-center my-10">
+        <label class="font-semibold mr-3 text-lg">Select SDG:</label>
+        <select id="sdgSelector"
+            class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 shadow-sm bg-white dark:bg-gray-800 text-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+            <option value="sdg2">Zero Hunger</option>
+            <option value="sdg1">No Poverty</option>
+            <option value="sdg3">Good Health</option>
+        </select>
+    </div>
+
+    <!-- Causes -->
+    <section class="py-20 px-6 max-w-6xl mx-auto reveal">
+        <h3 class="text-3xl font-bold text-center mb-12">Causes</h3>
+        <div id="causesContainer" class="grid md:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Solutions -->
+    <section class="py-20 bg-gray-100 dark:bg-gray-900 px-6 text-center reveal">
+        <h3 class="text-3xl font-bold text-center mb-12">Solutions</h3>
+        <div id="solutionsContainer" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="text-center py-20 bg-yellow-100 dark:bg-gray-800 reveal">
+        <h3 class="text-3xl font-bold mb-6">Be Part of the Solution</h3>
+        <a href="actions.html"
+            class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg shadow-md transition transform hover:scale-105">
+            Take Action Now
+        </a>
+    </section>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>

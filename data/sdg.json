@@ -1,0 +1,45 @@
+{
+  "sdgs": [
+    {
+      "id": "sdg2",
+      "title": "SDG 2: Zero Hunger",
+      "description": "End hunger, achieve food security and improved nutrition.",
+      "causes": [
+        { "title": "Poverty", "desc": "Lack of income limits access to food." },
+        { "title": "Conflict", "desc": "War disrupts food supply." }
+      ],
+      "solutions": [
+        { "title": "Food Aid", "desc": "Support vulnerable communities." },
+        { "title": "Sustainable Farming", "desc": "Improve agriculture." }
+      ]
+    },
+
+    {
+      "id": "sdg1",
+      "title": "SDG 1: No Poverty",
+      "description": "End poverty in all its forms everywhere.",
+      "causes": [
+        { "title": "Unemployment", "desc": "Lack of jobs leads to poverty." },
+        { "title": "Inequality", "desc": "Unequal resource distribution." }
+      ],
+      "solutions": [
+        { "title": "Job Creation", "desc": "Increase employment opportunities." },
+        { "title": "Education", "desc": "Improve access to education." }
+      ]
+    },
+
+    {
+      "id": "sdg3",
+      "title": "SDG 3: Good Health",
+      "description": "Ensure healthy lives and promote well-being.",
+      "causes": [
+        { "title": "Poor Healthcare", "desc": "Limited access to services." },
+        { "title": "Disease", "desc": "Spread of infectious diseases." }
+      ],
+      "solutions": [
+        { "title": "Healthcare Access", "desc": "Improve medical services." },
+        { "title": "Vaccination", "desc": "Prevent diseases." }
+      ]
+    }
+  ]
+}

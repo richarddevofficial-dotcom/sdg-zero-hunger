@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG Platform - Zero Hunger</title>
+
+    <!-- ✅ Dark mode config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Animations -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="dark" class="bg-gray-50 dark:bg-gray-900 dark:text-white transition-colors duration-300 fade-in">
+
+    <!-- Navbar -->
+    <nav
+        class="flex justify-between items-center px-6 py-4 bg-yellow-400 dark:bg-yellow-500 shadow-md sticky top-0 z-50">
+        <h1 class="text-xl font-bold tracking-wide">🌍 SDG Platform</h1>
+
+        <ul class="flex gap-6 font-medium text-white items-center">
+            <li><a class="hover:underline" href="index.html">Home</a></li>
+            <li><a class="hover:underline" href="sdg.html">SDG</a></li>
+            <li><a class="hover:underline" href="actions.html">Actions</a></li>
+            <li><a class="hover:underline" href="about.html">About</a></li>
+        </ul>
+
+        <!-- Dark Mode Toggle -->
+        <button id="darkToggle"
+            class="ml-4 px-3 py-1 rounded bg-gray-800 text-white dark:bg-white dark:text-black text-sm hover:opacity-80 transition">
+            🌙 Dark
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center py-20 bg-yellow-100 dark:bg-gray-800 reveal">
+        <h2 class="text-5xl font-extrabold mb-4 text-yellow-500">End Hunger. Start With You.</h2>
+
+        <p class="text-lg text-gray-700 dark:text-gray-200 mb-8 max-w-xl mx-auto leading-relaxed">
+            Together we can achieve Zero Hunger and build a better future for all.
+        </p>
+
+        <a href="actions.html"
+            class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg shadow-md transition transform hover:scale-105">
+            Take Action
+        </a>
+    </section>
+
+    <!-- SDG Info -->
+    <section class="py-20 px-6 text-center max-w-4xl mx-auto reveal">
+        <h2 class="text-3xl font-bold mb-6">What is SDG?</h2>
+
+        <p class="text-lg text-gray-700 leading-relaxed">
+            SDG aims to end hunger, achieve food security, improve nutrition,
+            and promote sustainable agriculture worldwide. It focuses on creating
+            a world where everyone has access to safe and sufficient food.
+        </p>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="py-20 bg-gray-100 dark:bg-gray-900 px-6 reveal">
+        <h2 class="text-3xl text-white font-bold text-center mb-12">How You Can Help</h2>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+            <div
+                class="bg-white/80 dark:bg-gray-800 backdrop-blur-md p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Donate Food</h3>
+                <p class="text-gray-600 dark:text-gray-300">Support communities facing hunger.</p>
+            </div>
+
+            <div
+                class="bg-white/80 dark:bg-gray-800 backdrop-blur-md p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Reduce Waste</h3>
+                <p class="text-gray-600 dark:text-gray-300">Avoid wasting food at home.</p>
+            </div>
+
+            <div
+                class="bg-white/80 dark:bg-gray-800 backdrop-blur-md p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+                <h3 class="font-bold text-lg mb-2 text-yellow-500">Support Farmers</h3>
+                <p class="text-gray-600 dark:text-gray-300">Buy from local farmers and markets.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Carousel -->
+    <section class="relative max-w-5xl mx-auto mt-10 overflow-hidden rounded-2xl shadow-lg reveal">
+
+        <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+            <img src="assets/images/hunger.jpg" class="w-full flex-shrink-0 object-cover h-80" />
+            <img src="assets/images/farming.jpg" class="w-full flex-shrink-0 object-cover h-80" />
+            <img src="assets/images/Hunger.jpg" class="w-full flex-shrink-0 object-cover h-80" />
+            <img src="assets/images/PoorAfrica.jpg" class="w-full flex-shrink-0 object-cover h-80" />
+        </div>
+
+        <button id="prevBtn"
+            class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full">
+            ◀
+        </button>
+
+        <button id="nextBtn"
+            class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 text-white px-3 py-2 rounded-full">
+            ▶
+        </button>
+
+    </section>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
